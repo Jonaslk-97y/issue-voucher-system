@@ -4,6 +4,33 @@ function generateVoucherNumber() {
     return 'IV' . date('Y') . '-' . str_pad(rand(1, 99999), 5, '0', STR_PAD_LEFT);
 }
 
+// Generate unique kit issue sheet number
+function generateKitIssueNumber() {
+    global $pdo;
+    do {
+        $number = 'KIT' . date('Y') . '-' . str_pad(rand(1, 99999), 5, '0', STR_PAD_LEFT);
+        $stmt = $pdo->prepare("SELECT id FROM kit_issues WHERE kit_issue_no = ?");
+        $stmt->execute([$number]);
+    } while ($stmt->fetch());
+    return $number;
+}
+
+// Get kit issue by ID with related names
+function getKitIssueById($id) {
+    global $pdo;
+    $stmt = $pdo->prepare(
+        "SELECT ki.*, u.full_name as issued_by_name, u.email as issued_by_email,
+         l1.location_name as from_office_name, l2.location_name as to_office_name
+         FROM kit_issues ki
+         JOIN users u ON ki.issued_by = u.id
+         JOIN locations l1 ON ki.from_office = l1.id
+         JOIN locations l2 ON ki.to_office = l2.id
+         WHERE ki.id = ?"
+    );
+    $stmt->execute([$id]);
+    return $stmt->fetch();
+}
+
 // Sanitize input
 function sanitize($input) {
     return htmlspecialchars(strip_tags(trim($input)), ENT_QUOTES, 'UTF-8');

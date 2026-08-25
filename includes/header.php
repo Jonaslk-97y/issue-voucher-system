@@ -47,6 +47,17 @@
                             <i class="bi bi-list"></i> Manage Assets</a></li>
                     </ul>
                 </li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">
+                        <i class="bi bi-tools"></i> Kit Issue
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="<?php echo APP_URL; ?>/modules/kit-issues/create.php">
+                            <i class="bi bi-plus-circle"></i> Issue Toolkit</a></li>
+                        <li><a class="dropdown-item" href="<?php echo APP_URL; ?>/modules/kit-issues/list.php">
+                            <i class="bi bi-list"></i> View All</a></li>
+                    </ul>
+                </li>
                 <li class="nav-item">
                     <a class="nav-link" href="<?php echo APP_URL; ?>/modules/reports/">
                         <i class="bi bi-bar-chart"></i> Reports
