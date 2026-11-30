@@ -57,6 +57,10 @@ try {
 include_once '../../includes/header.php';
 ?>
 
+<?php if (($_GET['error'] ?? '') === 'access_denied'): ?>
+    <div class="alert alert-warning">You do not have permission to open that page.</div>
+<?php endif; ?>
+
 <div class="row mb-4">
     <div class="col-md-12">
         <h2>Dashboard</h2>

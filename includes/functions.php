@@ -57,6 +57,41 @@ function getUserById($id) {
     return $stmt->fetch();
 }
 
+// User roles available in the system (value => label)
+function getUserRoles() {
+    return [
+        'staff' => 'Staff',
+        'admin' => 'Administrator',
+    ];
+}
+
+// Validate username: 3-50 letters, numbers, dots, underscores or hyphens
+function validateUsername($username) {
+    return preg_match('/^[A-Za-z0-9._-]{3,50}$/', $username);
+}
+
+// Validate password strength; returns an error message or null if OK
+function passwordError($password, $confirm) {
+    if (strlen($password) < 8) {
+        return 'Password must be at least 8 characters.';
+    }
+    if (!preg_match('/[A-Za-z]/', $password) || !preg_match('/[0-9]/', $password)) {
+        return 'Password must contain at least one letter and one number.';
+    }
+    if ($password !== $confirm) {
+        return 'Passwords do not match.';
+    }
+    return null;
+}
+
+// Count active administrators (optionally ignoring one user)
+function countActiveAdmins($exclude_id = null) {
+    global $pdo;
+    $stmt = $pdo->prepare("SELECT COUNT(*) FROM users WHERE role = 'admin' AND is_active = 1 AND id != ?");
+    $stmt->execute([$exclude_id ?? 0]);
+    return (int) $stmt->fetchColumn();
+}
+
 // Get location by ID
 function getLocationById($id) {
     global $pdo;

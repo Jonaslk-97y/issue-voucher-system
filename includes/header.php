@@ -63,12 +63,29 @@
                         <i class="bi bi-bar-chart"></i> Reports
                     </a>
                 </li>
+                <?php if (hasRole('admin')): ?>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">
+                        <i class="bi bi-people"></i> Users
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="<?php echo APP_URL; ?>/modules/users/add.php">
+                            <i class="bi bi-person-plus"></i> Add User</a></li>
+                        <li><a class="dropdown-item" href="<?php echo APP_URL; ?>/modules/users/list.php">
+                            <i class="bi bi-list"></i> Manage Users</a></li>
+                    </ul>
+                </li>
+                <?php endif; ?>
             </ul>
             <ul class="navbar-nav">
-                <li class="nav-item">
-                    <span class="navbar-text me-3">
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">
                         <i class="bi bi-person-circle"></i> <?php echo htmlspecialchars($_SESSION['user_name'] ?? ''); ?>
-                    </span>
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-end">
+                        <li><a class="dropdown-item" href="<?php echo APP_URL; ?>/modules/users/password.php">
+                            <i class="bi bi-key"></i> Change Password</a></li>
+                    </ul>
                 </li>
                 <li class="nav-item">
                     <a class="nav-link" href="<?php echo APP_URL; ?>/logout.php">
