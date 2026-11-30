@@ -10,8 +10,9 @@
 --   phpMyAdmin -> SQL tab -> paste this file -> Go
 --   or:  C:\xampp\mysql\bin\mysql.exe -u root -p < database\schema.sql
 --
--- Default login created at the bottom:  admin / admin123
--- CHANGE THIS PASSWORD after your first login.
+-- Demo logins created at the bottom (see README.md):
+--   admin / admin123 (Administrator) and staff / staff123 (Staff)
+-- CHANGE THESE PASSWORDS after your first login - they are public.
 -- =====================================================================
 
 CREATE DATABASE IF NOT EXISTS issue_voucher_system
@@ -184,10 +185,15 @@ CREATE TABLE IF NOT EXISTS audit_log (
 -- Starter data
 -- =====================================================================
 
--- Default administrator. Password: admin123 (change it after first login)
-INSERT IGNORE INTO users (username, password, full_name, email, role, is_active)
-VALUES ('admin', '$2y$12$z3m.JtS2gZMWXB83GVfnnOXuD8VFc.Q0NgkDAfoaRFv01oVK1TJUe',
-        'System Administrator', NULL, 'admin', 1);
+-- Demo accounts (listed in README.md). Change or deactivate both before
+-- real use: these passwords are public.
+--   admin / admin123  - Administrator (can also manage user accounts)
+--   staff / staff123  - Staff (vouchers, assets, kit issues, reports)
+INSERT IGNORE INTO users (username, password, full_name, email, role, is_active) VALUES
+    ('admin', '$2y$12$z3m.JtS2gZMWXB83GVfnnOXuD8VFc.Q0NgkDAfoaRFv01oVK1TJUe',
+     'System Administrator', NULL, 'admin', 1),
+    ('staff', '$2y$12$8n8DolTtNm1z1joMY8DXbeMs/9.JC3uwhOmQejzYd9ItSlgsl3sp6',
+     'Demo Staff User', NULL, 'staff', 1);
 
 -- Example locations. Vouchers need at least two different locations.
 -- Rename or replace these with your real offices.
