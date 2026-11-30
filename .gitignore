@@ -16,6 +16,9 @@ desktop.ini
 # Database files (don't include sensitive data)
 *.sql
 *.sql.gz
+# ...except the schema files, which hold structure only (no data)
+!database/schema.sql
+!database/kit_issues_migration.sql
 
 # Backup files
 *.bak

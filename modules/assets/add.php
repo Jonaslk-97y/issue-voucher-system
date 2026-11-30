@@ -16,8 +16,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $item_condition = sanitize($_POST['item_condition'] ?? '');
         $model = sanitize($_POST['model']);
         $manufacturer = sanitize($_POST['manufacturer']);
-        $purchase_date = sanitize($_POST['purchase_date']);
-        $warranty_end = sanitize($_POST['warranty_end']);
+        $purchase_date = sanitize($_POST['purchase_date'] ?? '') ?: null;
+        $warranty_end = sanitize($_POST['warranty_end'] ?? '') ?: null;
         $current_location = sanitize($_POST['current_location']);
         
         // Validation

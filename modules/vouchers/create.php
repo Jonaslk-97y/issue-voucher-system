@@ -24,7 +24,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $from_location = filter_input(INPUT_POST, 'from_location', FILTER_VALIDATE_INT);
         $to_location = filter_input(INPUT_POST, 'to_location', FILTER_VALIDATE_INT);
         $issue_date = sanitize($_POST['issue_date'] ?? date('Y-m-d'));
-        $expected_return_date = sanitize($_POST['expected_return_date'] ?? '');
+        $expected_return_date = sanitize($_POST['expected_return_date'] ?? '') ?: null;
         $purpose = sanitize($_POST['purpose'] ?? '');
         $account = sanitize($_POST['account'] ?? '');
         $requisition_number = sanitize($_POST['requisition_number'] ?? '');
